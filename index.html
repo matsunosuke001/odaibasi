@@ -404,81 +404,7 @@ body.shaking {
 }
 </style>
 </head>
-    <script>
-  const bombBtn = document.getElementById('bombBtn');
-  const restoreOverlay = document.getElementById('restoreOverlay');
-  const restoreBtn = document.getElementById('restoreBtn');
-
-  // 吹っ飛ばす対象（部活カードのクラス名 + 爆破ボタン自身）
-  const targets = document.querySelectorAll('.bento-card, .bomb-card');
-
-  bombBtn.addEventListener('click', () => {
-    // 1. 画面を揺らす
-    document.body.classList.add('shaking');
-
-    // 2. カードをランダムな方向に吹っ飛ばす
-    targets.forEach((el) => {
-      const randomX = (Math.random() - 0.5) * 1600;
-      const randomY = (Math.random() - 0.5) * 1600;
-      const randomRotate = (Math.random() - 0.5) * 720;
-
-      el.style.transition = 'transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s';
-      el.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotate}deg)`;
-      el.style.opacity = '0';
-    });
-
-    // 3. 少し遅れて修復ボタンを出す
-    setTimeout(() => {
-      document.body.classList.remove('shaking');
-      restoreOverlay.classList.add('show');
-    }, 950);
-  });
-
-  // 修復ボタンで元に戻す
-  restoreBtn.addEventListener('click', () => {
-    restoreOverlay.classList.remove('show');
-    targets.forEach((el) => {
-      el.style.transform = '';
-      el.style.opacity = '';
-    });
-  });
-</script>
-<body>
-
-    <!-- サイトを開いたときに出てきて消えるオープニング画像 -->
-    <div class="intro-overlay">
-        <img src="https://www.metro.ed.jp/odaibashi-he/img_sub/symbols_img4.jpg" alt="オープニング画像">
-    </div>
-<header>
-  <!-- 背景で横に流れ続ける画像エリア -->
-  <div class="bg-slider">
-    <div class="bg-track">
-      <!-- 1セット目（使いたい部活の写真を4〜6枚ほど入れる） -->
-      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
-      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
-      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
-      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
-      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
-      <img src="https://www.metro.ed.jp/odaibashi-he/assets/R8%E7%A7%8B%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E9%83%A83.png">
-      <!-- 2セット目（無限ループ用に1セット目と全く同じものを並べる） -->
-      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
-      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
-      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
-      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
-      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
-      <img src="https://www.metro.ed.jp/odaibashi-he/assets/R8%E7%A7%8B%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E9%83%A83.png">
-    </div>
-  </div>
-
-  <!-- 手前に表示する文字 -->
-  <div class="header-content">
-    <h1>東京都立小台橋高等学校</h1>
-    <h2>部活動紹介サイト</h2>
-    <p>
-      生徒会オリエンテーションに参加できなかった方が、家からでも詳細を理解できるように作られました。<br>
-      気になる部活をタップすると詳細が見られます。
-    </p>
-  </div>
+   
 </header>
 
     <main class="container">
@@ -644,7 +570,46 @@ body.shaking {
    
 </script>
 </body>
-     <!-- グリッドの最後の空きマスに入れる爆破カード -->
+     <script>
+  const bombBtn = document.getElementById('bombBtn');
+  const restoreOverlay = document.getElementById('restoreOverlay');
+  const restoreBtn = document.getElementById('restoreBtn');
+
+  // 吹っ飛ばす対象（部活カードのクラス名 + 爆破ボタン自身）
+  const targets = document.querySelectorAll('.bento-card, .bomb-card');
+
+  bombBtn.addEventListener('click', () => {
+    // 1. 画面を揺らす
+    document.body.classList.add('shaking');
+
+    // 2. カードをランダムな方向に吹っ飛ばす
+    targets.forEach((el) => {
+      const randomX = (Math.random() - 0.5) * 1600;
+      const randomY = (Math.random() - 0.5) * 1600;
+      const randomRotate = (Math.random() - 0.5) * 720;
+
+      el.style.transition = 'transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s';
+      el.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotate}deg)`;
+      el.style.opacity = '0';
+    });
+
+    // 3. 少し遅れて修復ボタンを出す
+    setTimeout(() => {
+      document.body.classList.remove('shaking');
+      restoreOverlay.classList.add('show');
+    }, 950);
+  });
+
+  // 修復ボタンで元に戻す
+  restoreBtn.addEventListener('click', () => {
+    restoreOverlay.classList.remove('show');
+    targets.forEach((el) => {
+      el.style.transform = '';
+      el.style.opacity = '';
+    });
+  });
+</script>
+    <!-- グリッドの最後の空きマスに入れる爆破カード -->
 <div class="bomb-card" id="bombBtn">
   <div class="bomb-icon">💣</div>
   <div class="bomb-label">押すな（爆破）</div>
@@ -692,4 +657,41 @@ body.shaking {
             modalOverlay.classList.remove('active');
         }
     });
+<body>
+
+    <!-- サイトを開いたときに出てきて消えるオープニング画像 -->
+    <div class="intro-overlay">
+        <img src="https://www.metro.ed.jp/odaibashi-he/img_sub/symbols_img4.jpg" alt="オープニング画像">
+    </div>
+<header>
+  <!-- 背景で横に流れ続ける画像エリア -->
+  <div class="bg-slider">
+    <div class="bg-track">
+      <!-- 1セット目（使いたい部活の写真を4〜6枚ほど入れる） -->
+      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
+      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
+      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
+      <img src="https://www.metro.ed.jp/odaibashi-he/assets/R8%E7%A7%8B%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E9%83%A83.png">
+      <!-- 2セット目（無限ループ用に1セット目と全く同じものを並べる） -->
+      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
+      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
+      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
+      <img src="https://www.metro.ed.jp/odaibashi-he/assets/R8%E7%A7%8B%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E9%83%A83.png">
+    </div>
+  </div>
+
+  <!-- 手前に表示する文字 -->
+  <div class="header-content">
+    <h1>東京都立小台橋高等学校</h1>
+    <h2>部活動紹介サイト</h2>
+    <p>
+      生徒会オリエンテーションに参加できなかった方が、家からでも詳細を理解できるように作られました。<br>
+      気になる部活をタップすると詳細が見られます。
+    </p>
+  </div>
+     
 </html>
