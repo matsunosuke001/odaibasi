@@ -85,12 +85,18 @@ header {
 }
 
 /* 文字を読みやすくするための白い半透明フィルター */
+/* 文字を読みやすくしつつ、下端を白背景に溶け込ませる */
 .bg-slider::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.78); /* 0.78を下げると写真が濃く見える */
-  backdrop-filter: blur(2px); /* うっすらぼかすと文字がさらに見やすい */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.72) 0%,   /* 上部〜中盤の白フィルター */
+    rgba(255, 255, 255, 0.72) 60%,  /* 60%の位置から白へのフェード開始 */
+    rgba(255, 255, 255, 1) 100%     /* 一番下で完全に真っ白（不透明度100%） */
+  );
+  backdrop-filter: blur(2px);
 }
 
 /* 画像を横に並べて動かすレーン */
@@ -106,6 +112,13 @@ header {
   width: 280px; /* 1枚あたりの横幅 */
   object-fit: cover;
   flex-shrink: 0;
+}
+    header {
+  /* 既存の指定（position: relative; など）はそのままでOK */
+  width: 100vw;
+  max-width: none; /* もし幅制限がついていたら解除 */
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
 
 /* 無限ループのアニメーション */
