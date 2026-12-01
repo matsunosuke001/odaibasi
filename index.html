@@ -69,35 +69,59 @@ body {
     }
 }
 
-/* ヘッダー */
 header {
+  position: relative;
+  overflow: hidden; /* はみ出た画像を隠す */
   text-align: center;
-  padding: 48px 20px 40px; /* 上48px、左右20px、下40px */
+  padding: 64px 20px 56px;
+  margin-bottom: 32px; /* 下のギャラリーとの隙間 */
 }
 
-/* 学校名（小さめ・控えめに） */
-header h1 {
-  font-size: 14px;
-  font-weight: normal;
-  color: #666;
-  margin-bottom: 6px; /* タイトルとの隙間 */
-  letter-spacing: 0.08em; /* 文字間を少し広げると綺麗 */
+/* 背景スライドの枠 */
+.bg-slider {
+  position: absolute;
+  inset: 0; /* 上下左右いっぱいに広げる */
+  z-index: 0;
 }
 
-/* 部活動紹介サイト（一番目立たせる） */
-header h2 {
-  font-size: 28px;
-  font-weight: bold;
-  color: #111;
-  margin-bottom: 18px; /* 説明文との隙間 */
+/* 文字を読みやすくするための白い半透明フィルター */
+.bg-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.78); /* 0.78を下げると写真が濃く見える */
+  backdrop-filter: blur(2px); /* うっすらぼかすと文字がさらに見やすい */
 }
 
-/* 説明文（読みやすく行間を広げる） */
-header p {
-  font-size: 14px;
-  color: #555;
-  line-height: 1.8; /* 行間を広めに */
-  margin: 0;
+/* 画像を横に並べて動かすレーン */
+.bg-track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  animation: slide-left 35s linear infinite; /* 35sで1周（数字が大きいほどゆっくり） */
+}
+
+.bg-track img {
+  height: 100%;
+  width: 280px; /* 1枚あたりの横幅 */
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* 無限ループのアニメーション */
+@keyframes slide-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%); /* 1セット分（半分）動いたら最初に戻る */
+  }
+}
+
+/* 文字を背景より手前に出す */
+.header-content {
+  position: relative;
+  z-index: 1;
 }
 
 
@@ -299,9 +323,34 @@ header p {
         <img src="https://www.metro.ed.jp/odaibashi-he/img_sub/symbols_img4.jpg" alt="オープニング画像">
     </div>
 <header>
-  <h1>東京都立小台橋高等学校</h1>
-  <h2>部活動紹介サイト</h2>
-  <p>生徒会オリエンテーションに参加できなかった方が、家からでも詳細を理解できるように作られました。<br>気になる部活をタップすると詳細が見られます。</p>
+  <!-- 背景で横に流れ続ける画像エリア -->
+  <div class="bg-slider">
+    <div class="bg-track">
+      <!-- 1セット目（使いたい部活の写真を4〜6枚ほど入れる） -->
+      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
+      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
+      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
+
+      <!-- 2セット目（無限ループ用に1セット目と全く同じものを並べる） -->
+      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
+      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
+      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
+    </div>
+  </div>
+
+  <!-- 手前に表示する文字 -->
+  <div class="header-content">
+    <h1>東京都立小台橋高等学校</h1>
+    <h2>部活動紹介サイト</h2>
+    <p>
+      生徒会オリエンテーションに参加できなかった方が、家からでも詳細を理解できるように作られました。<br>
+      気になる部活をタップすると詳細が見られます。
+    </p>
+  </div>
 </header>
 
     <main class="container">
