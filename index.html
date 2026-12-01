@@ -329,7 +329,41 @@ header {
 }
 </style>
 </head>
-   
+<body>
+
+    <!-- サイトを開いたときに出てきて消えるオープニング画像 -->
+    <div class="intro-overlay">
+        <img src="https://www.metro.ed.jp/odaibashi-he/img_sub/symbols_img4.jpg" alt="オープニング画像">
+    </div>
+<header>
+  <!-- 背景で横に流れ続ける画像エリア -->
+  <div class="bg-slider">
+    <div class="bg-track">
+      <!-- 1セット目（使いたい部活の写真を4〜6枚ほど入れる） -->
+      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
+      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
+      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
+
+      <!-- 2セット目（無限ループ用に1セット目と全く同じものを並べる） -->
+      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
+      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
+      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
+    </div>
+  </div>
+
+  <!-- 手前に表示する文字 -->
+  <div class="header-content">
+    <h1>東京都立小台橋高等学校</h1>
+    <h2>部活動紹介サイト</h2>
+    <p>
+      生徒会オリエンテーションに参加できなかった方が、家からでも詳細を理解できるように作られました。<br>
+      気になる部活をタップすると詳細が見られます。
+    </p>
+  </div>
 </header>
 
     <main class="container">
@@ -492,44 +526,45 @@ header {
             </div>
         </div>
     </div>
-   
+
+<script>
+    const cards = document.querySelectorAll('.bento-card');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+    const modalImg = document.getElementById('modalImg');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const img = card.querySelector('img').src;
+            const tag = card.dataset.tag;
+            const title = card.dataset.title;
+            const desc = card.dataset.desc;
+
+            modalImg.src = img;
+            modalTag.textContent = tag;
+            modalTitle.textContent = title;
+            modalDesc.innerHTML = desc;
+
+            modalOverlay.classList.add('active');
+        });
+    });
+
+    // 閉じるボタン（×）をクリックしたとき
+    modalClose.addEventListener('click', () => {
+        modalOverlay.classList.remove('active');
+    });
+
+    // モーダル外側の背景をクリックしたとき
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.classList.remove('active');
+        }
+    });
 </script>
 </body>
-<body>
-
-    <!-- サイトを開いたときに出てきて消えるオープニング画像 -->
-    <div class="intro-overlay">
-        <img src="https://www.metro.ed.jp/odaibashi-he/img_sub/symbols_img4.jpg" alt="オープニング画像">
-    </div>
-<header>
-  <!-- 背景で横に流れ続ける画像エリア -->
-  <div class="bg-slider">
-    <div class="bg-track">
-      <!-- 1セット目（使いたい部活の写真を4〜6枚ほど入れる） -->
-      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
-      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
-      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
-      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
-      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
-      <img src="https://www.metro.ed.jp/odaibashi-he/assets/R8%E7%A7%8B%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E9%83%A83.png">
-      <!-- 2セット目（無限ループ用に1セット目と全く同じものを並べる） -->
-      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="">
-      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="">
-      <img src="https://t4.ftcdn.net/jpg/01/62/31/93/360_F_162319353_BjQCCXp4m76NX7xFNYjbMZqaBCjw9xaB.jpg" alt="">
-      <img src="https://www.metro.ed.jp/odaibashi-he/assets/%E5%86%99%E7%9C%9F%EF%BC%92.jpg" alt="">
-      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="">
-      <img src="https://www.metro.ed.jp/odaibashi-he/assets/R8%E7%A7%8B%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E9%83%A83.png">
-    </div>
-  </div>
-
-  <!-- 手前に表示する文字 -->
-  <div class="header-content">
-    <h1>東京都立小台橋高等学校</h1>
-    <h2>部活動紹介サイト</h2>
-    <p>
-      生徒会オリエンテーションに参加できなかった方が、家からでも詳細を理解できるように作られました。<br>
-      気になる部活をタップすると詳細が見られます。
-    </p>
-  </div>
+</html>
      
 </html>
