@@ -287,10 +287,35 @@ body {
         <img src="https://www.metro.ed.jp/odaibashi-he/img_sub/symbols_img4.jpg" alt="オープニング画像">
     </div>
 
-    <header class="header">
-        <h1>東京都立小台橋高等学校</h1>
-        <h2>部活動紹介サイト <br>このサイトは、生徒会オリエンテーションに行けなかった生徒が、部活動の練習日・実績などを見るために作られました。</h2>
-    </header>
+header {
+  text-align: center;
+  padding: 48px 20px 40px; /* 上48px、左右20px、下40px */
+}
+
+/* 学校名（小さめ・控えめに） */
+header h1 {
+  font-size: 14px;
+  font-weight: normal;
+  color: #666;
+  margin-bottom: 6px; /* タイトルとの隙間 */
+  letter-spacing: 0.08em; /* 文字間を少し広げると綺麗 */
+}
+
+/* 部活動紹介サイト（一番目立たせる） */
+header h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 18px; /* 説明文との隙間 */
+}
+
+/* 説明文（読みやすく行間を広げる） */
+header p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.8; /* 行間を広めに */
+  margin: 0;
+}
 
     <main class="container">
         <div class="bento-grid">
