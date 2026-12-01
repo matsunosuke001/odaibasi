@@ -327,8 +327,122 @@ header {
 .modal-close:hover {
     background: #f1f5f9;
 }
+    /* 爆破ボタンのカード */
+.bomb-card {
+  background: #e63946;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 12px; /* 他のカードの角丸に合わせて調整 */
+  min-height: 150px;
+  user-select: none;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.bomb-card:hover {
+  background: #d62828;
+  transform: scale(0.97);
+}
+
+.bomb-icon {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.bomb-label {
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+
+/* 画面の揺れアニメーション */
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-12px, 8px); }
+  40% { transform: translate(12px, -8px); }
+  60% { transform: translate(-8px, -10px); }
+  80% { transform: translate(8px, 10px); }
+}
+
+body.shaking {
+  animation: shake 0.35s ease-in-out;
+}
+
+/* 爆破後の修復画面 */
+.restore-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+  z-index: 9999;
+}
+
+.restore-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#restoreBtn {
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: bold;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
 </style>
 </head>
+    <script>
+  const bombBtn = document.getElementById('bombBtn');
+  const restoreOverlay = document.getElementById('restoreOverlay');
+  const restoreBtn = document.getElementById('restoreBtn');
+
+  // 吹っ飛ばす対象（部活カードのクラス名 + 爆破ボタン自身）
+  const targets = document.querySelectorAll('.bento-card, .bomb-card');
+
+  bombBtn.addEventListener('click', () => {
+    // 1. 画面を揺らす
+    document.body.classList.add('shaking');
+
+    // 2. カードをランダムな方向に吹っ飛ばす
+    targets.forEach((el) => {
+      const randomX = (Math.random() - 0.5) * 1600;
+      const randomY = (Math.random() - 0.5) * 1600;
+      const randomRotate = (Math.random() - 0.5) * 720;
+
+      el.style.transition = 'transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s';
+      el.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotate}deg)`;
+      el.style.opacity = '0';
+    });
+
+    // 3. 少し遅れて修復ボタンを出す
+    setTimeout(() => {
+      document.body.classList.remove('shaking');
+      restoreOverlay.classList.add('show');
+    }, 950);
+  });
+
+  // 修復ボタンで元に戻す
+  restoreBtn.addEventListener('click', () => {
+    restoreOverlay.classList.remove('show');
+    targets.forEach((el) => {
+      el.style.transform = '';
+      el.style.opacity = '';
+    });
+  });
+</script>
 <body>
 
     <!-- サイトを開いたときに出てきて消えるオープニング画像 -->
@@ -527,6 +641,17 @@ header {
             </div>
         </div>
     </div>
+    <!-- グリッドの最後の空きマスに入れる爆破カード -->
+<div class="bomb-card" id="bombBtn">
+  <div class="bomb-icon">💣</div>
+  <div class="bomb-label">押すな（爆破）</div>
+</div>
+
+<!-- 爆破後に現れる修復ボタン -->
+<div class="restore-overlay" id="restoreOverlay">
+  <p>なんてこった……サイトがぶっ壊れちまった……すべてお前のせいだ……</p>
+  <button id="restoreBtn">元のサイトに修復する</button>
+</div>
 
 <script>
     const cards = document.querySelectorAll('.bento-card');
