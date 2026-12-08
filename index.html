@@ -617,7 +617,23 @@ header {
     </div>
 
 <script>
-    const cards = document.querySelectorAll('.bento-card');
+
+</script>
+
+
+    <div class="explosion-overlay">
+        <img src="https://cdn.pixabay.com/photo/2017/03/07/11/18/nuclear-2123685_640.jpg" alt="爆発">
+        <div class="explosion-text">なんてこった……</div>
+        <div class="explosion-hint">画面をタップすると元に戻ります</div>
+    </div>
+    <div class="explosion-overlay" id="explosionOverlay">
+        <img src="https://cdn.pixabay.com/photo/2017/03/07/11/18/nuclear-2123685_640.jpg" alt="爆発">
+        <div class="explosion-text">なんてこった……</div>
+        <div class="explosion-hint">画面をタップすると元に戻ります</div>
+    </div>
+
+    <script>
+           const cards = document.querySelectorAll('.bento-card');
     const modalOverlay = document.getElementById('modalOverlay');
     const modalClose = document.getElementById('modalClose');
     const modalImg = document.getElementById('modalImg');
@@ -668,14 +684,6 @@ explosionOverlay.addEventListener('click', () => {
             modalOverlay.classList.remove('active');
         }
     });
-</script>
-
-
-    <div class="explosion-overlay" id="explosionOverlay">
-        <img src="https://cdn.pixabay.com/photo/2017/03/07/11/18/nuclear-2123685_640.jpg" alt="爆発">
-        <div class="explosion-text">なんてこった……</div>
-        <div class="explosion-hint">画面をタップすると元に戻ります</div>
-    </div>
-</script>
+    </script>
 </body>
 </html>
