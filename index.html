@@ -595,14 +595,13 @@ header {
                 </div>
             </div>
         </div>
-        <!-- 爆破ボタン（他のカードに馴染ませる） -->
 <div class="bento-card" id="bombCard" tabindex="0" role="button">
-  <!-- カードに表示する画像URL（お好みのボタン画像や怪しい画像に差し替え可能） -->
-  <img src="https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=80" alt="絶対に押すな">
-  <div class="card-content">
-    <div class="card-label">絶対に押さないでください</div>
-  </div>
-</div>
+                <img src="https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=80" alt="絶対に押すな">
+                <div class="card-content">
+                    <div class="card-label">絶対に押さないでください</div>
+                </div>
+            </div>
+        </div> 
     </main>
 
     <!-- モーダルウィンドウ -->
@@ -670,14 +669,13 @@ explosionOverlay.addEventListener('click', () => {
             modalOverlay.classList.remove('active');
         }
     });
-    <!-- 爆破演出用オーバーレイ -->
-<div class="explosion-overlay" id="explosionOverlay">
-  <!-- 爆発の画像URL（https://cdn.pixabay.com/photo/2017/03/07/11/18/nuclear-2123685_640.jpg） -->
-  <img src="ここに爆発画像のURLを入れる" alt="爆発">
-  <div class="explosion-text">なんてこった……</div>
-  <div class="explosion-hint">画面をタップすると元に戻ります</div>
-</div>
-</script>
+    <div class="explosion-overlay" id="explosionOverlay">
+        <img src="https://cdn.pixabay.com/photo/2017/03/07/11/18/nuclear-2123685_640.jpg" alt="爆発">
+        <div class="explosion-text">なんてこった……</div>
+        <div class="explosion-hint">画面をタップすると元に戻ります</div>
+    </div>
+
+<script>
 </body>
 </html>
      
